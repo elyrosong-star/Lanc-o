@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="1" x2="1" y2="0"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#2563eb"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M13 33 51 15 41 50l-9-13z" fill="#fff"/%3E%3Cpath d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/%3E%3C/svg%3E"0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#7c3aed"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M19 15h11a17 17 0 0 1 0 34H19z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/%3E%3Cpath d="M33.5 21 25 34.5h6.5L28.5 44 38 29.5h-6.5z" fill="#fff"/%3E%3C/svg%3E" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lancéo · Admin</title>
+  <style>
+    :root { --accent: #2563eb; --accent-2: #7c3aed; --dark: #0b1020; --text: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f7f7fb; --grad: linear-gradient(135deg, var(--accent), var(--accent-2)); --ok: #15803d; --ok-bg: #dcfce7; --off: #b91c1c; --off-bg: #fee2e2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--grad); color: #fff; border: 0; }
+    .btn.small { padding: 6px 10px; font-size: 13px; }
+    .btn.danger:hover { border-color: var(--off); color: var(--off); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+
+    /* ---------- Connexion ---------- */
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(900px 500px at 80% -10%, rgba(124,58,237,.35), transparent 60%), radial-gradient(700px 400px at 0% 110%, rgba(37,99,235,.45), transparent 60%), var(--dark); }
+    .login form { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 30px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+    .login .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--grad); margin-bottom: 16px; }
+    .login h1 { font-size: 22px; letter-spacing: -.02em; }
+    .login p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .login label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .login input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 14px; font-size: 15px; }
+    .login input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+    .login .btn { width: 100%; justify-content: center; padding: 13px; font-size: 15px; }
+    .err { color: var(--off); font-size: 14px; margin-top: 10px; min-height: 20px; }
+
+    /* ---------- Tableau de bord ---------- */
+    header.top { background: var(--dark); color: #fff; }
+    header.top .in { max-width: 1200px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    header.top b { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+    header.top b i { width: 26px; height: 26px; border-radius: 8px; background: var(--grad); }
+    header.top span { color: rgba(255,255,255,.65); font-size: 13px; }
+    header.top .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.25); }
+    main.dash { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .tile small { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .tile strong { display: block; font-size: 32px; letter-spacing: -.03em; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .tile.main { background: var(--dark); color: #fff; border: 0; }
+    .tile.main small { color: rgba(255,255,255,.7); }
+    .grid2 { display: grid; grid-template-columns: 2.4fr 1fr; gap: 14px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .card h2 { font-size: 15px; padding: 16px 18px 0; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .toolbar input, .toolbar select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #fff; }
+    .toolbar input { flex: 1; min-width: 180px; }
+    .tablewrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; padding: 10px 18px; background: #fafafa; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 11px 18px; border-bottom: 1px solid #f1f1f4; vertical-align: middle; }
+    td { white-space: nowrap; }
+    td.email { font-weight: 600; }
+    td.num { font-variant-numeric: tabular-nums; text-align: right; }
+    tr:hover td { background: #fafcff; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge.on { background: var(--ok-bg); color: var(--ok); }
+    .badge.off { background: var(--off-bg); color: var(--off); }
+    .actions { display: flex; gap: 6px; justify-content: flex-end; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+    .pager { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; font-size: 13px; color: var(--muted); gap: 10px; flex-wrap: wrap; }
+    .sources td { padding: 10px 18px; }
+    .note { font-size: 13px; color: var(--muted); padding: 14px 18px; border-top: 1px solid var(--line); }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 99; }
+    @media (max-width: 1440px) { .grid2 { grid-template-columns: 1fr; } .grid2 > .card:last-child { order: -1; } }
+    @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .toolbar input { min-width: 100%; } header.top span { display: none; } .tile strong { font-size: 26px; } th.hide-sm, td.hide-sm { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== CONNEXION ===================== -->
+  <section class="login" id="login-view">
+    <form id="login-form">
+      <div class="logo" style="background:none"><svg style="width:44px;height:44px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-l)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg></div>
+      <h1>Espace admin</h1>
+      <p>Connecte-toi pour voir tes inscrits.</p>
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" autocomplete="username" required />
+      <label for="login-password">Mot de passe</label>
+      <input type="password" id="login-password" autocomplete="current-password" required />
+      <button type="submit" class="btn primary" id="login-btn">Se connecter</button>
+      <p class="err" id="login-err" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ===================== TABLEAU DE BORD ===================== -->
+  <div id="dash-view" hidden>
+    <header class="top">
+      <div class="in">
+        <b><svg style="width:28px;height:28px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-h)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg>Lancéo · Mes inscrits</b>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span id="who"></span>
+          <button class="btn small" id="logout-btn">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash">
+      <div class="tiles">
+        <div class="tile main"><small>Inscrits actifs</small><strong id="t-active">–</strong></div>
+        <div class="tile"><small>Aujourd'hui</small><strong id="t-today">–</strong></div>
+        <div class="tile"><small>7 derniers jours</small><strong id="t-week">–</strong></div>
+        <div class="tile"><small>Désinscrits</small><strong id="t-unsub">–</strong></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="toolbar">
+            <input type="search" id="q" placeholder="Rechercher un email ou un prénom…" />
+            <select id="f-status">
+              <option value="active">Actifs</option>
+              <option value="unsub">Désinscrits</option>
+              <option value="all">Tous</option>
+            </select>
+            <select id="f-source"><option value="">Toutes les sources</option></select>
+            <button class="btn" id="copy-btn" title="Copier les emails affichés">📋 Copier</button>
+            <button class="btn primary" id="csv-btn">⬇ Export CSV</button>
+            <button class="btn" id="reload-btn" title="Actualiser">↻</button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Date</th><th>Email</th><th class="hide-sm">Prénom</th><th class="hide-sm">Source</th><th>Statut</th><th></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="empty" hidden>Aucun inscrit pour l'instant. Partage ton lien !</p>
+          <div class="pager">
+            <span id="count-text"></span>
+            <div style="display:flex;gap:6px">
+              <button class="btn small" id="prev-btn">← Précédent</button>
+              <button class="btn small" id="next-btn">Suivant →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Inscrits actifs par source</h2>
+          <table class="sources" style="margin-top:10px">
+            <thead><tr><th>Source</th><th style="text-align:right">Inscrits</th><th style="text-align:right">Part</th></tr></thead>
+            <tbody id="sources"></tbody>
+          </table>
+          <p class="note">Astuce : ajoute <b>?utm_source=tiktok</b> ou <b>?utm_source=pinterest</b> à ton lien pour savoir quelle plateforme t'apporte le plus d'inscrits.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
