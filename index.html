@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="1" x2="1" y2="0"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#2563eb"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M13 33 51 15 41 50l-9-13z" fill="#fff"/%3E%3Cpath d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/%3E%3C/svg%3E"0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#7c3aed"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M19 15h11a17 17 0 0 1 0 34H19z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/%3E%3Cpath d="M33.5 21 25 34.5h6.5L28.5 44 38 29.5h-6.5z" fill="#fff"/%3E%3C/svg%3E" />
+  <!-- ✏️ Titre + description (ce qui s'affiche sur Google et quand on partage le lien) -->
+  <title>Lancéo · Plan 7 jours gratuit pour lancer ton premier revenu en ligne</title>
+  <meta name="description" content="Le plan d'action gratuit, jour par jour, pour lancer ton premier revenu en affiliation en 7 jours. Sans audience, sans budget." />
+  <meta property="og:title" content="Plan 7 jours gratuit : lance ton premier revenu en ligne" />
+  <meta property="og:description" content="Jour par jour, sans audience, sans budget. Reçois-le gratuitement." />
+  <meta name="theme-color" content="#0b1020" />
+  <style>
+    :root {
+      /* ✏️ THÈME : change ces couleurs pour l'adapter à ta niche */
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --dark: #0b1020;
+      --dark-2: #111a3a;
+      --text: #111827;
+      --muted: #6b7280;
+      --light: #f3f6ff;
+      --radius: 18px;
+      --grad: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, rgba(124,58,237,.35), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.45), transparent 60%), var(--dark); color: #fff; padding: 22px 0 80px; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+    .logo svg { width: 32px; height: 32px; display: block; }
+    .logo { font-size: 20px; }
+    .nav-cta { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); margin-bottom: 20px; }
+    .pill b { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.25); }
+    h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; margin-bottom: 20px; }
+    h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(17px, 2vw, 20px); color: rgba(255,255,255,.78); max-width: 560px; margin-bottom: 28px; }
+    .checks { list-style: none; display: grid; gap: 10px; margin-bottom: 8px; }
+    .checks li { display: flex; gap: 10px; align-items: flex-start; color: rgba(255,255,255,.9); }
+    .checks li::before { content: "✓"; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(37,99,235,.35); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; margin-top: 2px; }
+
+    /* ---------- FORM CARD ---------- */
+    .card-wrap { position: relative; border-radius: 26px; padding: 2px; background: var(--grad); box-shadow: 0 30px 80px rgba(0,0,0,.45); scroll-margin-top: 20px; }
+    .card { background: #fff; color: var(--text); border-radius: 24px; padding: 28px; }
+    .cover { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; background: var(--light); margin-bottom: 20px; }
+    .cover .book { width: 54px; height: 70px; border-radius: 6px 10px 10px 6px; background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.1; box-shadow: 4px 6px 14px rgba(37,99,235,.35); flex-shrink: 0; }
+    .cover strong { display: block; font-size: 15px; line-height: 1.3; }
+    .cover span { font-size: 13px; color: var(--muted); }
+    .card h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 4px; }
+    .card .hint { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    label.field { display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+    input[type="text"], input[type="email"] { width: 100%; padding: 14px 16px; font-size: 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 14px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+    input[type="text"]:focus, input[type="email"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 2px 0 16px; cursor: pointer; }
+    .consent input { margin-top: 2px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 17px 20px; font-size: 17px; font-weight: 800; color: #fff; background: var(--grad); border: 0; border-radius: 14px; cursor: pointer; text-decoration: none; box-shadow: 0 10px 30px rgba(37,99,235,.35); transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(37,99,235,.45); }
+    .btn:disabled { opacity: .65; cursor: wait; transform: none; }
+    .msg { margin-top: 10px; font-size: 14px; min-height: 20px; }
+    .msg.error { color: #b91c1c; }
+    .safe { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .legal { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: center; }
+    .legal a { color: var(--accent); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+    /* ---------- BANDEAU CHIFFRES ---------- */
+    .band { background: var(--dark-2); color: #fff; }
+    .band .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 28px; padding-bottom: 28px; text-align: center; }
+    .band strong { display: block; font-size: 30px; letter-spacing: -.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .band span { font-size: 14px; color: rgba(255,255,255,.7); }
+
+    /* ---------- SECTIONS ---------- */
+    section.block { padding: 88px 0; }
+    section.alt { background: var(--light); }
+    .eyebrow { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    h3.title { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 14px; max-width: 760px; }
+    .intro { color: var(--muted); font-size: 18px; max-width: 640px; margin-bottom: 44px; }
+
+    .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pain div { background: #fff; border: 1px solid #e3e9fb; border-radius: var(--radius); padding: 24px; }
+    .pain .ico { font-size: 26px; margin-bottom: 10px; }
+    .pain b { display: block; margin-bottom: 6px; font-size: 17px; }
+    .pain p { color: var(--muted); font-size: 15px; }
+
+    .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+    .day { background: #fff; border: 1px solid #e3e9fb; border-radius: 16px; padding: 18px 14px; position: relative; }
+    .day .n { width: 36px; height: 36px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: 12px; }
+    .day b { display: block; font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
+    .day p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .day.locked p { filter: blur(3px); user-select: none; }
+    .day.locked::after { content: "🔒"; position: absolute; top: 16px; right: 14px; font-size: 14px; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .who { border-radius: var(--radius); padding: 28px; }
+    .who.yes { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .who.no { background: #fef2f2; border: 1px solid #fecaca; }
+    .who h4 { font-size: 19px; margin-bottom: 12px; }
+    .who ul { list-style: none; display: grid; gap: 8px; }
+    .who li { padding-left: 26px; position: relative; font-size: 15px; }
+    .who.yes li::before { content: "✓"; color: #16a34a; position: absolute; left: 0; font-weight: 800; }
+    .who.no li::before { content: "✕"; color: #dc2626; position: absolute; left: 0; font-weight: 800; }
+
+    .about { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid #e3e9fb; border-radius: 24px; padding: 32px; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: 44px; font-weight: 800; object-fit: cover; }
+    .about p { color: var(--muted); }
+
+    .faq { max-width: 760px; }
+    details { background: #fff; border: 1px solid #e3e9fb; border-radius: 14px; padding: 18px 22px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 15px; }
+
+    .final { background: var(--dark); color: #fff; text-align: center; padding: 88px 0; background-image: radial-gradient(700px 400px at 50% 0%, rgba(37,99,235,.45), transparent 70%); }
+    .final h3 { font-size: clamp(28px, 4.4vw, 46px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 14px; }
+    .final p { color: rgba(255,255,255,.75); font-size: 18px; margin-bottom: 30px; }
+    .final .btn { width: auto; padding: 18px 34px; }
+
+    footer { background: var(--dark); color: rgba(255,255,255,.55); font-size: 13px; padding: 24px 0 90px; border-top: 1px solid rgba(255,255,255,.08); }
+    footer .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: rgba(255,255,255,.8); }
+
+    /* Bouton collant sur mobile (apparaît quand le formulaire n'est plus visible) */
+    .sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; z-index: 50; opacity: 0; pointer-events: none; transform: translateY(20px); transition: opacity .25s, transform .25s; }
+    .sticky.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    /* Animation d'apparition au scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .band .container { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      nav { margin-bottom: 28px; }
+      .nav-cta { display: none; }
+      .pain, .split { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      section.block { padding: 64px 0; }
+      .card { padding: 22px; }
+    }
+    @media (min-width: 721px) { .sticky { display: none; } }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ===================== HERO + FORMULAIRE ===================== -->
+  <header class="hero">
+    <div class="container">
+      <nav>
+        <!-- ✏️ Ta marque : logo SVG + nom -->
+        <div class="logo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-top)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg>Lancéo</div>
+        <a href="#inscription" class="nav-cta">Recevoir le plan gratuit →</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><b></b> Lance-toi. On s'occupe du plan.</span>
+          <!-- ✏️ TITRE PRINCIPAL : ta promesse. C'est le texte le plus important de la page. -->
+          <h1>Lance ton premier revenu en ligne <span class="g">en 7 jours</span>, sans audience.</h1>
+          <p class="lead">Le plan d'action jour par jour que j'aurais voulu avoir au début. 20 minutes par jour, 0 € de budget, et tu sais exactement quoi faire chaque matin.</p>
+          <ul class="checks">
+            <li>La méthode pour trouver tes premiers visiteurs gratuitement dès le jour 3</li>
+            <li>Les 3 critères pour choisir une offre qui rapporte (et éviter les arnaques)</li>
+            <li>Des scripts de vidéos prêts à copier pour TikTok et Pinterest</li>
+          </ul>
+        </div>
+
+        <div class="card-wrap" id="inscription">
+          <div class="card">
+            <div class="cover">
+              <div class="book"><svg style="width:26px;height:26px;margin-bottom:4px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-book" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-book)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg>PLAN<br>7 JOURS</div>
+              <div>
+                <strong>Le Plan 7 Jours : ton premier revenu en ligne</strong>
+                <span>Checklist interactive + scripts · 0 €</span>
+              </div>
+            </div>
+            <h2>Où dois-je t'envoyer ton plan ?</h2>
+            <p class="hint">Tu y as accès tout de suite après l'inscription.</p>
+
+            <form id="lead-form" novalidate>
+              <label class="field" for="prenom">Prénom</label>
+              <input type="text" id="prenom" name="prenom" autocomplete="given-name" maxlength="60" placeholder="Ton prénom" />
+
+              <label class="field" for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="ton@email.com" required />
+
+              <!-- Champ piège anti-robots (invisible pour les humains) -->
+              <input type="text" class="hp" name="site_web" id="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <!-- Consentement RGPD : JAMAIS pré-coché -->
+              <label class="consent">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span id="consent-text">J'accepte de recevoir le plan gratuit ainsi que des emails de conseils et de recommandations de produits (certains liens peuvent être affiliés). Désinscription possible à tout moment en 1 clic.</span>
+              </label>
+
+              <button type="submit" class="btn" id="submit-btn">Je veux mon plan gratuit →</button>
+              <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
+              <div class="safe"><span>🔒 Données protégées</span><span>🚫 Zéro spam</span><span>⚡ Accès immédiat</span></div>
+              <p class="legal">Ton email n'est jamais vendu. <a href="confidentialite.html">Politique de confidentialité</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== BANDEAU CHIFFRES ===================== -->
+  <div class="band">
+    <div class="container">
+      <div><strong>7</strong><span>jours guidés</span></div>
+      <div><strong>20 min</strong><span>par jour</span></div>
+      <div><strong>0 €</strong><span>de budget</span></div>
+      <div><strong>21</strong><span>actions concrètes</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== PROBLÈME ===================== -->
+  <section class="block alt">
+    <div class="container">
+      <p class="eyebrow reveal">Le problème</p>
+      <h3 class="title reveal">Tu veux commencer, mais tu ne sais pas par où ?</h3>
+      <p class="intro reveal">La plupart des débutants abandonnent avant leur premier euro. Pas par manque de motivation, mais pour ces 3 raisons :</p>
+      <div class="pain">
+        <div class="reveal"><div class="ico">🌀</div><b>Trop d'infos contradictoires</b><p>Des centaines de vidéos, et aucune ne te dit quoi faire aujourd'hui, concrètement.</p></div>
+        <div class="reveal"><div class="ico">👻</div><b>Pas d'audience</b><p>Tu crois qu'il faut 10 000 abonnés pour commencer. C'est faux, et le plan te montre pourquoi.</p></div>
+        <div class="reveal"><div class="ico">💸</div><b>Des formations hors de prix</b><p>On te vend des méthodes à 500 € alors que les bases s'apprennent gratuitement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APERÇU DU PLAN ===================== -->
+  <section class="block">
+    <div class="container">
+      <p class="eyebrow reveal">Ce que tu reçois</p>
+      <h3 class="title reveal">Un plan clair, un jour à la fois</h3>
+      <p class="intro reveal">Chaque jour : 3 actions précises, des modèles à copier, et une case à cocher pour suivre ta progression.</p>
+      <!-- ✏️ Aperçu des 7 jours : garde les mêmes titres que dans merci.html -->
+      <div class="timeline">
+        <div class="day reveal"><div class="n">1</div><b>Ta niche rentable</b><p>Choisir un public qui achète, en 20 minutes.</p></div>
+        <div class="day reveal"><div class="n">2</div><b>Ton offre gagnante</b><p>Les 3 critères pour choisir quoi promouvoir.</p></div>
+        <div class="day reveal"><div class="n">3</div><b>Ta vitrine</b><p>Des profils TikTok et Pinterest qui inspirent confiance.</p></div>
+        <div class="day reveal locked"><div class="n">4</div><b>Tes 1ers contenus</b><p>Scripts de vidéos prêts à copier-coller.</p></div>
+        <div class="day reveal locked"><div class="n">5</div><b>Tes 1ers visiteurs</b><p>Le rythme de publication qui fait décoller.</p></div>
+        <div class="day reveal locked"><div class="n">6</div><b>Ta liste email</b><p>Transformer les visiteurs en abonnés fidèles.</p></div>
+        <div class="day reveal locked"><div class="n">7</div><b>Ta 1re recommandation</b><p>Le message qui convertit sans forcer.</p></div>
+      </div>
+      <div style="max-width:420px;margin:40px auto 0"><a href="#inscription" class="btn">Débloquer les 7 jours gratuitement →</a></div>
+    </div>
+  </section>
+
+  <!-- ===================== POUR QUI ===================== -->
+  <section class="block alt">
+    <div class="container">
+      <p class="eyebrow reveal">Pour qui ?</p>
+      <h3 class="title reveal">Ce plan est fait pour toi si…</h3>
+      <div class="split" style="margin-top:32px">
+        <div class="who yes reveal">
+          <h4>👍 C'est pour toi</h4>
+          <ul>
+            <li>Tu pars de zéro, sans abonnés ni budget</li>
+            <li>Tu as 20 minutes par jour à y consacrer</li>
+            <li>Tu veux une méthode honnête et concrète</li>
+            <li>Tu préfères agir plutôt que regarder des vidéos</li>
+          </ul>
+        </div>
+        <div class="who no reveal">
+          <h4>👎 Ce n'est pas pour toi</h4>
+          <ul>
+            <li>Tu cherches de l'argent facile sans rien faire</li>
+            <li>Tu n'es pas prêt(e) à publier du contenu</li>
+            <li>Tu veux des promesses de gains garantis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== À PROPOS ===================== -->
+  <section class="block">
+    <div class="container">
+      <div class="about reveal">
+        <!-- ✏️ Mets ton initiale, ou remplace cette div par <img src="photo.jpg" alt="" class="avatar"> -->
+        <div class="avatar"><svg style="width:120px;height:120px;border-radius:50%" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-av" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-av)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg></div>
+        <div>
+          <p class="eyebrow">Qui suis-je ?</p>
+          <h3 style="font-size:24px;margin-bottom:8px">Salut, moi c'est [Ton prénom] 👋</h3>
+          <!-- ✏️ Ton histoire en 3 phrases. Reste honnête : l'authenticité convertit mieux que l'exagération. -->
+          <p>J'ai commencé l'affiliation en partant de zéro, sans audience et sans budget, comme toi. J'ai rassemblé dans ce plan ce qui m'a vraiment fait avancer, sans blabla. Ensuite, je partage mes tests et mes découvertes par email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="block alt">
+    <div class="container">
+      <p class="eyebrow reveal">Questions fréquentes</p>
+      <h3 class="title reveal">Tu te demandes peut-être…</h3>
+      <div class="faq" style="margin-top:28px">
+        <details class="reveal"><summary>C'est vraiment gratuit ?</summary><p>Oui, à 100 %. Pas de carte bancaire, pas de piège. Tu reçois le plan, puis des conseils par email. Tu peux te désinscrire quand tu veux.</p></details>
+        <details class="reveal"><summary>Je n'ai aucun abonné, ça marche quand même ?</summary><p>Le plan est justement conçu pour partir de zéro : TikTok et Pinterest montrent tes contenus à des inconnus dès le premier jour.</p></details>
+        <details class="reveal"><summary>Est-ce que je vais gagner de l'argent en 7 jours ?</summary><p>Personne d'honnête ne peut te le garantir. En 7 jours, tu auras tout mis en place pour générer tes premiers revenus : niche, offre, contenus et liste email. Les résultats dépendent ensuite de ta régularité.</p></details>
+        <details class="reveal"><summary>Combien de temps ça prend ?</summary><p>Environ 20 minutes par jour pendant 7 jours. Chaque journée tient sur un écran.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="final">
+    <div class="container">
+      <h3>Dans 7 jours, tu peux avoir lancé ton activité.<br>Ou être encore au même point.</h3>
+      <p>Le plan est gratuit. Il te coûte seulement 20 minutes par jour.</p>
+      <a href="#inscription" class="btn">Je commence aujourd'hui →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Lancéo<!-- ✏️ --> · Certains liens recommandés sont affiliés.</span>
+      <span><a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </footer>
+
+  <a href="#inscription" class="btn sticky" id="sticky-cta">Recevoir mon plan gratuit →</a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
