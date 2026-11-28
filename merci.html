@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="1" x2="1" y2="0"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#2563eb"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M13 33 51 15 41 50l-9-13z" fill="#fff"/%3E%3Cpath d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/%3E%3C/svg%3E"0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#7c3aed"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28#g%29"/%3E%3Cpath d="M19 15h11a17 17 0 0 1 0 34H19z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/%3E%3Cpath d="M33.5 21 25 34.5h6.5L28.5 44 38 29.5h-6.5z" fill="#fff"/%3E%3C/svg%3E" />
+  <meta name="robots" content="noindex" />
+  <title>Lancéo · Ton Plan 7 Jours</title>
+  <style>
+    :root { --accent: #2563eb; --accent-2: #7c3aed; --dark: #0b1020; --text: #111827; --muted: #6b7280; --light: #f3f6ff; --grad: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--light); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .hero { background: radial-gradient(900px 400px at 80% -20%, rgba(124,58,237,.4), transparent 60%), var(--dark); color: #fff; padding: 48px 20px 110px; text-align: center; }
+    .hero .ok { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-size: 30px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
+    .hero p { color: rgba(255,255,255,.75); max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 760px; margin: -70px auto 0; padding: 0 20px 60px; }
+    .panel { background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(17,24,39,.08); padding: 22px; margin-bottom: 18px; }
+    .bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .progress { flex: 1; min-width: 160px; height: 12px; background: #dbeafe; border-radius: 99px; overflow: hidden; }
+    .progress div { height: 100%; width: 0; background: var(--grad); transition: width .35s; }
+    #progress-text { font-weight: 800; font-size: 14px; }
+    .print { background: #fff; border: 1.5px solid var(--accent); color: var(--accent); padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .day { background: #fff; border-radius: 20px; padding: 22px; margin-bottom: 14px; border: 1px solid #e3e9fb; }
+    .day-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    .day-head .n { width: 44px; height: 44px; border-radius: 12px; background: var(--grad); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .day-head small { display: block; color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    .day-head h2 { font-size: 20px; letter-spacing: -.02em; line-height: 1.2; }
+    .goal { color: var(--muted); font-size: 15px; margin: 6px 0 14px; }
+    .step { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; transition: background .15s; }
+    .step:hover { background: var(--light); }
+    .step input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+    .step strong { display: block; font-size: 15.5px; }
+    .step span { color: var(--muted); font-size: 14px; }
+    .step.done strong { text-decoration: line-through; color: var(--muted); }
+    .script { background: var(--light); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 8px 0 4px 46px; font-size: 14px; }
+    .script b { color: var(--accent); }
+    .day.complete { border-color: #bbf7d0; background: #f7fef9; }
+    .cta { background: var(--dark); color: #fff; border-radius: 20px; padding: 26px; text-align: center; background-image: radial-gradient(500px 200px at 50% 0%, rgba(37,99,235,.5), transparent 70%); }
+    .cta h3 { font-size: 22px; margin-bottom: 8px; }
+    .cta p { color: rgba(255,255,255,.75); font-size: 15px; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 30px; }
+    footer a { color: var(--accent); }
+    @media print { .hero { background: none; color: var(--text); padding: 0 0 20px; } .hero p { color: var(--muted); } .wrap { margin-top: 0; } .panel, .cta, footer { display: none; } .day { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="ok" style="background:none;width:72px;height:72px"><svg style="width:72px;height:72px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-m" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-m)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg></div>
+    <h1>Bienvenue<span id="hello"></span> ! Ton plan est débloqué</h1>
+    <p>Ajoute cette page à tes favoris. Coche chaque action quand elle est faite : ta progression est enregistrée sur ton appareil.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="panel bar">
+      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <span id="progress-text">0 / 0</span>
+      <button class="print" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+
+    <!-- ✏️ CONTENU DU CADEAU : chaque <section class="day"> = 1 jour, chaque <label class="step"> = 1 case à cocher -->
+    <div id="checklist">
+
+      <section class="day">
+        <div class="day-head"><div class="n">1</div><div><small>Jour 1</small><h2>Choisis ta niche rentable</h2></div></div>
+        <p class="goal">Objectif : savoir précisément à qui tu parles. Une niche claire = des contenus qui accrochent.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Liste 5 sujets qui t'intéressent</strong><span>Argent, beauté, sport, tech, maison, animaux… Tu dois pouvoir en parler pendant des mois.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Vérifie que les gens achètent</strong><span>Tape le sujet sur TikTok et Pinterest : beaucoup de contenus et de commentaires = demande réelle.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Écris ta phrase de positionnement</strong><span>« J'aide [qui] à [résultat] sans [obstacle]. » Exemple : « J'aide les étudiants à gagner 200 €/mois sans y passer leurs soirées. »</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">2</div><div><small>Jour 2</small><h2>Trouve ton offre gagnante</h2></div></div>
+        <p class="goal">Objectif : 2 ou 3 offres sérieuses, adaptées à ta niche, sur ta plateforme d'affiliation.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Filtre les offres de ta niche</strong><span>Sur ta plateforme d'affiliation, regarde la catégorie, le pays accepté et le type de conversion.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Applique les 3 critères</strong><span>1) Un produit utile que tu recommanderais à un ami. 2) Une action simple pour le client (inscription, essai gratuit). 3) Des sources de trafic autorisées qui incluent les réseaux sociaux.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Note 3 avantages et 1 limite par offre</strong><span>Cette liste deviendra tes futurs contenus et tes emails. L'honnêteté crée la confiance.</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">3</div><div><small>Jour 3</small><h2>Construis ta vitrine</h2></div></div>
+        <p class="goal">Objectif : des profils qui donnent envie de cliquer sur ton lien.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Crée tes comptes TikTok et Pinterest</strong><span>Le même nom partout, une photo claire (ton visage ou un logo simple).</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Écris ta bio en 2 lignes</strong><span>Ta phrase du jour 1 + « 🎁 Plan gratuit ici 👇 ».</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Ajoute ton lien suivi</strong><span>TikTok : ton-site.vercel.app/?utm_source=tiktok · Pinterest : ?utm_source=pinterest</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">4</div><div><small>Jour 4</small><h2>Crée tes premiers contenus</h2></div></div>
+        <p class="goal">Objectif : 5 vidéos courtes prêtes à publier. Utilise les scripts ci-dessous.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Script « L'erreur à éviter »</strong><span>Format qui marche très bien pour démarrer.</span></div></label>
+        <div class="script"><b>Accroche (2 s) :</b> « Arrête de faire ça si tu veux [résultat]. » <b>Corps :</b> l'erreur + pourquoi c'est un problème + quoi faire à la place. <b>Fin :</b> « Mon plan complet est gratuit, lien en bio. »</div>
+        <label class="step"><input type="checkbox" /><div><strong>Script « 3 astuces »</strong><span>Liste rapide, très partagée.</span></div></label>
+        <div class="script"><b>Accroche :</b> « 3 astuces que personne ne te dit pour [résultat]. » <b>Corps :</b> 1 astuce = 1 plan de 3 secondes. <b>Fin :</b> « Enregistre la vidéo pour plus tard. »</div>
+        <label class="step"><input type="checkbox" /><div><strong>Filme tes 5 vidéos en une seule session</strong><span>15 à 30 secondes chacune, sous-titres activés, lumière naturelle. Pas besoin d'être parfait.</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">5</div><div><small>Jour 5</small><h2>Attire tes premiers visiteurs</h2></div></div>
+        <p class="goal">Objectif : lancer la machine. La régularité compte plus que la perfection.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Publie 1 à 2 vidéos par jour sur TikTok</strong><span>Aux heures où ton public est en ligne (souvent 12 h-14 h et 18 h-21 h).</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Crée 5 épingles Pinterest</strong><span>Titre avec un mot-clé recherché + visuel vertical + lien vers ta page.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Réponds à chaque commentaire</strong><span>Les réponses en vidéo comptent comme un nouveau contenu et boostent ta portée.</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">6</div><div><small>Jour 6</small><h2>Prépare ta liste email</h2></div></div>
+        <p class="goal">Objectif : les réseaux peuvent fermer ton compte, ta liste email t'appartient.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Crée un compte gratuit sur un outil d'emailing</strong><span>Brevo ou MailerLite, par exemple. Importe tes inscrits depuis ton espace admin (export CSV).</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Écris ton email de bienvenue</strong><span>Qui tu es, le lien vers le plan, et ce que la personne va recevoir ensuite.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Prépare 2 emails de conseils gratuits</strong><span>Donne de la valeur avant de recommander quoi que ce soit. Lien de désinscription obligatoire.</span></div></label>
+      </section>
+
+      <section class="day">
+        <div class="day-head"><div class="n">7</div><div><small>Jour 7</small><h2>Fais ta première recommandation</h2></div></div>
+        <p class="goal">Objectif : présenter ton offre de façon honnête, à des gens qui te font déjà confiance.</p>
+        <label class="step"><input type="checkbox" /><div><strong>Écris un email « mon avis honnête »</strong><span>Le problème, la solution, pour qui c'est fait et pour qui ce n'est pas fait, puis ton lien.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Signale ton lien affilié</strong><span>« Ce lien est affilié : je touche une petite commission, sans surcoût pour toi. » C'est obligatoire.</span></div></label>
+        <label class="step"><input type="checkbox" /><div><strong>Analyse et recommence</strong><span>Quelle vidéo a amené le plus d'inscrits ? Fais-en 5 autres sur le même modèle.</span></div></label>
+      </section>
+    </div>
+
+    <!-- ✏️ Emplacement idéal pour UNE recommandation affiliée (avec la mention obligatoire) -->
+    <div class="cta">
+      <h3>📬 Surveille ta boîte mail</h3>
+      <p>Je t'envoie bientôt mes meilleurs conseils pour avancer plus vite. Pense à vérifier tes spams et à m'ajouter à tes contacts.</p>
+    </div>
+
+    <footer><a href="index.html">Accueil</a> · <a href="confidentialite.html">Confidentialité</a></footer>
+  </main>
+
+  <script>
+    (function () {
+      var prenom = new URLSearchParams(location.search).get("prenom");
+      if (prenom) document.getElementById("hello").textContent = " " + prenom.slice(0, 40);
+
+      var KEY = "plan7-progress-v1";
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("#checklist input[type=checkbox]"));
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+      function update() {
+        var done = 0;
+        boxes.forEach(function (b, i) {
+          b.closest(".step").classList.toggle("done", b.checked);
+          if (b.checked) done++;
+          saved[i] = b.checked;
+        });
+        document.querySelectorAll("#checklist .day").forEach(function (d) {
+          var all = d.querySelectorAll("input[type=checkbox]");
+          d.classList.toggle("complete", Array.prototype.every.call(all, function (c) { return c.checked; }));
+        });
+        document.getElementById("progress-fill").style.width = (done / boxes.length * 100) + "%";
+        document.getElementById("progress-text").textContent = done + " / " + boxes.length + " actions";
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      }
+      boxes.forEach(function (b, i) { b.checked = !!saved[i]; b.addEventListener("change", update); });
+      update();
+    })();
+  </script>
+</body>
+</html>
