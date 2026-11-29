@@ -2,6 +2,7 @@
 // La sécurité est assurée côté Supabase (RLS) : sans compte admin, l'API ne renvoie rien.
 (function () {
   "use strict";
+  window.__adminReady = true;
 
   var cfg = window.LEAD_CONFIG || {};
   var BASE = (cfg.SUPABASE_URL || "").replace(/\/$/, "");
