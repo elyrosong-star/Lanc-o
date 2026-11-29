@@ -77,7 +77,7 @@
 
   <!-- ===================== CONNEXION ===================== -->
   <section class="login" id="login-view">
-    <form id="login-form">
+    <form id="login-form" onsubmit="if(!window.__adminReady){event.preventDefault();var m=document.getElementById('login-err');m.style.color='#b91c1c';m.textContent=!window.LEAD_CONFIG?'Fichier js/config.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.':'Fichier js/admin.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.';}">
       <div class="logo" style="background:none"><svg style="width:44px;height:44px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-l)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg></div>
       <h1>Espace admin</h1>
       <p>Connecte-toi pour voir tes inscrits.</p>
