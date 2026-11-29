@@ -114,6 +114,17 @@
         <div class="tile"><small>Désinscrits</small><strong id="t-unsub">–</strong></div>
       </div>
 
+      <div class="card" style="margin-bottom:14px">
+        <h2>Demandes RGPD des visiteurs <span id="rgpd-count" class="badge off" hidden></span></h2>
+        <p class="note" style="border-top:0;padding-top:6px">Envoyées depuis la page confidentialité. À traiter sous 30 jours : pour une suppression ou une désinscription, utilise les boutons de la liste des inscrits, puis marque la demande comme traitée.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Date</th><th>Email</th><th>Demande</th><th class="hide-sm">Précisions</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="rgpd-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="rgpd-empty" hidden>Aucune demande pour l'instant.</p>
+      </div>
       <div class="grid2">
         <div class="card">
           <div class="toolbar">
@@ -153,6 +164,7 @@
           <p class="note">Astuce : ajoute <b>?utm_source=tiktok</b> ou <b>?utm_source=pinterest</b> à ton lien pour savoir quelle plateforme t'apporte le plus d'inscrits.</p>
         </div>
       </div>
+
     </main>
   </div>
 
