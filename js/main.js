@@ -39,75 +39,119 @@
     });
   });
 
-  // ---------- Formulaire ----------
+  // ---------- Formulaire en 2 étapes ----------
+  // Étape 1 : email + prénom + consentement => enregistré tout de suite (le lead n'est jamais perdu)
+  // Étape 2 : infos facultatives (nom, téléphone, adresse…) => ajoutées à la même fiche
   var form = document.getElementById("lead-form");
   if (!form) return;
+  var form2 = document.getElementById("lead-step2");
   var btn = document.getElementById("submit-btn");
   var msg = document.getElementById("form-msg");
   var btnLabel = btn.textContent;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var BASE = (cfg.SUPABASE_URL || "").replace(/\/$/, "");
+  var leadId = null;
+  var prenom = "";
 
-  function showError(text) { msg.textContent = text; msg.className = "msg error"; }
+  function showError(el, text) { el.textContent = text; el.className = "msg error"; }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
 
   function getSource() {
-    // ?utm_source=tiktok dans ton lien => tu sais d'où viennent tes inscrits
     var p = new URLSearchParams(window.location.search);
     var utm = p.get("utm_source") || p.get("src");
     return (cfg.SOURCE || "lead-magnet") + (utm ? ":" + utm.replace(/[^\w-]/g, "").slice(0, 40) : "");
   }
 
+  function goThankYou() {
+    window.location.href = cfg.THANK_YOU_PAGE + (prenom ? "?prenom=" + encodeURIComponent(prenom) : "");
+  }
+
+  function post(path, body) {
+    return fetch(BASE + "/rest/v1/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.SUPABASE_ANON_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify(body)
+    });
+  }
+
+  function explain(res) {
+    return res.text().then(function (t) {
+      console.error("Supabase", res.status, t);
+      if (res.status === 404 || /PGRST20|does not exist|Could not find/.test(t)) throw new Error("Base pas à jour : relance supabase/schema.sql dans Supabase.");
+      if (res.status === 401 || res.status === 403) throw new Error("Accès refusé : vérifie la clé dans js/config.js et relance schema.sql.");
+      throw new Error("");
+    });
+  }
+
+  // ----- Étape 1 -----
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    msg.textContent = "";
-    msg.className = "msg";
+    msg.textContent = ""; msg.className = "msg";
 
     var email = form.email.value.trim().toLowerCase();
-    var prenom = form.prenom.value.trim();
+    prenom = form.prenom.value.trim();
 
-    if (form.site_web.value) { window.location.href = cfg.THANK_YOU_PAGE; return; } // robot
-    if (!EMAIL_RE.test(email)) { showError("Entre une adresse email valide."); form.email.focus(); return; }
-    if (!form.consent.checked) { showError("Coche la case pour recevoir ton plan gratuit."); return; }
-    if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.indexOf("TON-PROJET") !== -1) {
-      showError("Configuration manquante : remplis js/config.js avec tes infos Supabase.");
-      return;
-    }
+    if (form.site_web.value) { goThankYou(); return; } // robot
+    if (!EMAIL_RE.test(email)) { showError(msg, "Entre une adresse email valide."); form.email.focus(); return; }
+    if (!form.consent.checked) { showError(msg, "Coche la case pour recevoir ton plan gratuit."); return; }
+    if (!BASE || BASE.indexOf("TON-PROJET") !== -1) { showError(msg, "Configuration manquante : remplis js/config.js avec tes infos Supabase."); return; }
 
-    btn.disabled = true;
-    btn.textContent = "Un instant…";
+    btn.disabled = true; btn.textContent = "Un instant…";
+    var id = uuid();
 
-    fetch(cfg.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + cfg.TABLE, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: cfg.SUPABASE_ANON_KEY, // suffit pour les clés "publishable" comme pour les anciennes clés "anon"
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify({
-        email: email,
-        prenom: prenom || null,
-        consent: true,
-        consent_text: document.getElementById("consent-text").textContent.trim(),
-        source: getSource()
-      })
+    post(cfg.TABLE, {
+      id: id,
+      email: email,
+      prenom: prenom || null,
+      consent: true,
+      consent_text: document.getElementById("consent-text").textContent.trim(),
+      source: getSource()
     })
       .then(function (res) {
-        // 201 = nouvel inscrit, 409 = déjà inscrit : dans les deux cas, on donne le cadeau
-        if (res.ok || res.status === 409) {
-          window.location.href = cfg.THANK_YOU_PAGE + (prenom ? "?prenom=" + encodeURIComponent(prenom) : "");
-          return;
-        }
-        return res.text().then(function (t) {
-          console.error("Supabase", res.status, t);
-          // Messages clairs pour toi pendant la mise en place
-          if (res.status === 404 || /PGRST205|does not exist/.test(t)) throw new Error("La table est introuvable : lance supabase/schema.sql dans Supabase.");
-          if (res.status === 401 || res.status === 403) throw new Error("Accès refusé : vérifie la clé dans js/config.js et relance schema.sql.");
-          throw new Error("");
-        });
+        if (res.status === 409) { goThankYou(); return; }        // déjà inscrit : on donne le cadeau
+        if (!res.ok) return explain(res);
+        leadId = id;
+        if (!form2) { goThankYou(); return; }
+        // Passage à l'étape 2
+        form.hidden = true;
+        var head = document.getElementById("step1-head"); if (head) head.hidden = true;
+        form2.hidden = false;
+        var first = document.getElementById("nom"); if (first) first.focus();
       })
       .catch(function (err) {
-        showError((err && !(err instanceof TypeError) && err.message) || "Oups, un problème est survenu. Réessaie dans un instant.");
-        btn.disabled = false;
-        btn.textContent = btnLabel;
+        showError(msg, (err && !(err instanceof TypeError) && err.message) || "Oups, un problème est survenu. Réessaie dans un instant.");
+        btn.disabled = false; btn.textContent = btnLabel;
       });
   });
+
+  // ----- Étape 2 (facultative) -----
+  if (form2) {
+    var btn2 = document.getElementById("step2-btn");
+    var skip = document.getElementById("skip-step2");
+    if (skip) skip.addEventListener("click", function (e) { e.preventDefault(); goThankYou(); });
+
+    form2.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (name) { var el = form2.elements[name]; return el ? el.value.trim() : ""; };
+      var data = { nom: v("nom"), telephone: v("telephone"), adresse: v("adresse"), code_postal: v("code_postal"), ville: v("ville"), pays: v("pays"), objectif: v("objectif") };
+      var filled = Object.keys(data).some(function (k) { return data[k] && !(k === "pays" && data[k] === "France"); });
+      if (!filled || !leadId) { goThankYou(); return; }
+
+      btn2.disabled = true; btn2.textContent = "Un instant…";
+      post("rpc/complete_lead", {
+        p_id: leadId, p_nom: data.nom, p_telephone: data.telephone, p_adresse: data.adresse,
+        p_code_postal: data.code_postal, p_ville: data.ville, p_pays: data.pays, p_objectif: data.objectif
+      })
+        .then(function (res) { if (!res.ok) return explain(res); })
+        .catch(function (err) { console.error(err); }) // l'email est déjà enregistré : on ne bloque jamais l'accès au cadeau
+        .then(goThankYou);
+    });
+  }
 })();
