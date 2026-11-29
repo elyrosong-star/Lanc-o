@@ -55,6 +55,39 @@
 
   function showError(el, text) { el.textContent = text; el.className = "msg error"; }
 
+  // ----- Liste des pays : chargée depuis Supabase (table allowed_countries) -----
+  var paysSel = document.getElementById("pays");
+  if (paysSel && BASE && BASE.indexOf("TON-PROJET") === -1) {
+    fetch(BASE + "/rest/v1/allowed_countries?select=code,nom&actif=eq.true&order=ordre.asc,nom.asc", { headers: { apikey: cfg.SUPABASE_ANON_KEY } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) {
+        if (!list || !list.length) return; // on garde la liste de secours du HTML
+        var current = paysSel.value;
+        while (paysSel.options.length > 1) paysSel.remove(1);
+        list.forEach(function (c) { var o = document.createElement("option"); o.value = c.code; o.textContent = c.nom; paysSel.appendChild(o); });
+        paysSel.value = current;
+      })
+      .catch(function () {});
+  }
+
+  // ----- Suggestion de correction d'email (gmial.com => gmail.com) -----
+  var suggestBox = document.getElementById("email-suggest");
+  function showSuggestion(s) {
+    if (!suggestBox) return;
+    if (!s) { suggestBox.hidden = true; return; }
+    suggestBox.textContent = "Tu voulais dire ";
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = s;
+    b.addEventListener("click", function () { form.email.value = s; suggestBox.hidden = true; msg.textContent = ""; form.email.focus(); });
+    suggestBox.appendChild(b);
+    suggestBox.appendChild(document.createTextNode(" ?"));
+    suggestBox.hidden = false;
+  }
+  if (window.EmailCheck) {
+    form.email.addEventListener("blur", function () { showSuggestion(window.EmailCheck.suggestion(form.email.value)); });
+    form.email.addEventListener("input", function () { if (suggestBox) suggestBox.hidden = true; });
+  }
+
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     var b = new Uint8Array(16); crypto.getRandomValues(b);
@@ -85,6 +118,9 @@
     return res.text().then(function (t) {
       console.error("Supabase", res.status, t);
       if (res.status === 404 || /PGRST20|does not exist|Could not find/.test(t)) throw new Error("Base pas à jour : relance supabase/schema.sql dans Supabase.");
+      if (/42501|row-level security/.test(t)) throw new Error("Cette adresse email ou ce pays n'est pas accepté.");
+      if (/email_format/.test(t)) throw new Error("Cette adresse email n'est pas valide.");
+      if (/pays_fkey/.test(t)) throw new Error("Ce pays n'est pas accepté.");
       if (res.status === 401 || res.status === 403) throw new Error("Accès refusé : vérifie la clé dans js/config.js et relance schema.sql.");
       throw new Error("");
     });
@@ -99,20 +135,30 @@
     prenom = form.prenom.value.trim();
 
     if (form.site_web.value) { goThankYou(); return; } // robot
+    var pays = paysSel ? paysSel.value : "";
     if (!EMAIL_RE.test(email)) { showError(msg, "Entre une adresse email valide."); form.email.focus(); return; }
+    if (!pays) { showError(msg, "Choisis ton pays."); paysSel.focus(); return; }
     if (!form.consent.checked) { showError(msg, "Coche la case pour recevoir ton plan gratuit."); return; }
     if (!BASE || BASE.indexOf("TON-PROJET") !== -1) { showError(msg, "Configuration manquante : remplis js/config.js avec tes infos Supabase."); return; }
 
-    btn.disabled = true; btn.textContent = "Un instant…";
+    btn.disabled = true; btn.textContent = "Vérification de l'email…";
     var id = uuid();
+    var verify = window.EmailCheck ? window.EmailCheck.check(email) : Promise.resolve({ ok: true });
 
-    post(cfg.TABLE, {
+    verify.then(function (res) {
+      if (!res.ok) {
+        var e = new Error(res.message); e.suggestion = res.suggestion; throw e;
+      }
+      btn.textContent = "Un instant…";
+      return post(cfg.TABLE, {
       id: id,
       email: email,
       prenom: prenom || null,
+      pays: pays,
       consent: true,
       consent_text: document.getElementById("consent-text").textContent.trim(),
       source: getSource()
+    });
     })
       .then(function (res) {
         if (res.status === 409) { goThankYou(); return; }        // déjà inscrit : on donne le cadeau
@@ -127,6 +173,7 @@
       })
       .catch(function (err) {
         showError(msg, (err && !(err instanceof TypeError) && err.message) || "Oups, un problème est survenu. Réessaie dans un instant.");
+        if (err && err.suggestion) showSuggestion(err.suggestion);
         btn.disabled = false; btn.textContent = btnLabel;
       });
   });
@@ -140,14 +187,14 @@
     form2.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = function (name) { var el = form2.elements[name]; return el ? el.value.trim() : ""; };
-      var data = { nom: v("nom"), telephone: v("telephone"), adresse: v("adresse"), code_postal: v("code_postal"), ville: v("ville"), pays: v("pays"), objectif: v("objectif") };
-      var filled = Object.keys(data).some(function (k) { return data[k] && !(k === "pays" && data[k] === "France"); });
+      var data = { nom: v("nom"), adresse: v("adresse"), code_postal: v("code_postal"), ville: v("ville"), objectif: v("objectif") };
+      var filled = Object.keys(data).some(function (k) { return data[k]; });
       if (!filled || !leadId) { goThankYou(); return; }
 
       btn2.disabled = true; btn2.textContent = "Un instant…";
       post("rpc/complete_lead", {
-        p_id: leadId, p_nom: data.nom, p_telephone: data.telephone, p_adresse: data.adresse,
-        p_code_postal: data.code_postal, p_ville: data.ville, p_pays: data.pays, p_objectif: data.objectif
+        p_id: leadId, p_nom: data.nom, p_adresse: data.adresse,
+        p_code_postal: data.code_postal, p_ville: data.ville, p_objectif: data.objectif
       })
         .then(function (res) { if (!res.ok) return explain(res); })
         .catch(function (err) { console.error(err); }) // l'email est déjà enregistré : on ne bloque jamais l'accès au cadeau
