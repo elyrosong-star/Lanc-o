@@ -1,6 +1,7 @@
 // Page de capture : animations + envoi du formulaire vers Supabase (API REST, sans librairie)
 (function () {
   "use strict";
+  window.__leadReady = true;
 
   var cfg = window.LEAD_CONFIG || {};
   var year = document.getElementById("year");
