@@ -71,14 +71,13 @@
     .stepper { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
     .stepper b { width: 22px; height: 4px; border-radius: 4px; background: #e5e7eb; }
     .stepper b.on { background: var(--grad); }
-    .row2, .row3 { display: grid; gap: 10px; }
+    .row2 { display: grid; gap: 10px; }
     .row2 { grid-template-columns: 1fr 1fr; }
-    .row3 { grid-template-columns: 1fr 1.4fr 1fr; }
     select { width: 100%; padding: 14px 16px; font-size: 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 16px; background: #fff; color: var(--text); }
     select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
-    input[type="tel"] { width: 100%; padding: 14px 16px; font-size: 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 14px; background: #fff; }
-    input[type="tel"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
-    @media (max-width: 480px) { .row2, .row3 { grid-template-columns: 1fr; gap: 0; } }
+    @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; gap: 0; } }
+    .suggest { font-size: 13.5px; margin: -6px 0 14px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px; }
+    .suggest button { background: none; border: 0; color: var(--accent); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: inherit; padding: 0; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
     /* ---------- BANDEAU CHIFFRES ---------- */
@@ -212,6 +211,19 @@
 
               <label class="field" for="email">Email *</label>
               <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="ton@email.com" required />
+              <p class="suggest" id="email-suggest" hidden></p>
+
+              <label class="field" for="pays">Pays *</label>
+              <!-- La liste est chargée depuis Supabase (table allowed_countries). Celle-ci sert de secours. -->
+              <select id="pays" name="pays" required>
+                <option value="">Choisis ton pays…</option>
+                <option value="FR">France</option>
+                <option value="BE">Belgique</option>
+                <option value="CH">Suisse</option>
+                <option value="CA">Canada</option>
+                <option value="LU">Luxembourg</option>
+                <option value="MC">Monaco</option>
+              </select>
 
               <!-- Champ piège anti-robots (invisible pour les humains) -->
               <input type="text" class="hp" name="site_web" id="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -233,16 +245,13 @@
               <p class="stepper"><b class="on"></b><b class="on"></b> Étape 2 sur 2 · facultatif</p>
               <h2>C'est presque prêt 🎉</h2>
               <p class="hint">Complète ton profil pour recevoir des conseils adaptés à ta situation. Tous les champs sont facultatifs.</p>
-              <div class="row2">
-                <div><label class="field" for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name" maxlength="80" placeholder="Ton nom" /></div>
-                <div><label class="field" for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06 12 34 56 78" /></div>
-              </div>
+              <label class="field" for="nom">Nom</label>
+              <input type="text" id="nom" name="nom" autocomplete="family-name" maxlength="80" placeholder="Ton nom" />
               <label class="field" for="adresse">Adresse</label>
               <input type="text" id="adresse" name="adresse" autocomplete="street-address" maxlength="200" placeholder="N° et rue" />
-              <div class="row3">
+              <div class="row2">
                 <div><label class="field" for="code_postal">Code postal</label><input type="text" id="code_postal" name="code_postal" autocomplete="postal-code" maxlength="12" placeholder="75001" /></div>
                 <div><label class="field" for="ville">Ville</label><input type="text" id="ville" name="ville" autocomplete="address-level2" maxlength="80" placeholder="Paris" /></div>
-                <div><label class="field" for="pays">Pays</label><input type="text" id="pays" name="pays" autocomplete="country-name" maxlength="60" value="France" /></div>
               </div>
               <label class="field" for="objectif">Ton objectif principal</label>
               <!-- ✏️ Adapte les choix à ta niche -->
@@ -255,7 +264,7 @@
               </select>
               <button type="submit" class="btn" id="step2-btn">Accéder à mon plan →</button>
               <p class="msg" id="step2-msg" role="status" aria-live="polite"></p>
-              <p class="legal"><a href="#" id="skip-step2">Passer cette étape</a> · Ces infos servent uniquement à personnaliser mes emails. Le téléphone n'est jamais utilisé pour de la prospection sans ton accord.</p>
+              <p class="legal"><a href="#" id="skip-step2">Passer cette étape</a> · Ces infos servent uniquement à personnaliser mes emails.</p>
             </form>
           </div>
         </div>
@@ -383,6 +392,7 @@
   <a href="#inscription" class="btn sticky" id="sticky-cta">Recevoir mon plan gratuit →</a>
 
   <script src="js/config.js"></script>
+  <script src="js/email-check.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
