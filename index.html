@@ -192,7 +192,7 @@
             <h2>Où dois-je t'envoyer ton plan ?</h2>
             <p class="hint">Tu y as accès tout de suite après l'inscription.</p>
 
-            <form id="lead-form" novalidate>
+            <form id="lead-form" novalidate onsubmit="if(!window.__leadReady){event.preventDefault();var m=document.getElementById('form-msg');m.style.color='#b91c1c';m.textContent=!window.LEAD_CONFIG?'Fichier js/config.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.':'Fichier js/main.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.';}">
               <label class="field" for="prenom">Prénom</label>
               <input type="text" id="prenom" name="prenom" autocomplete="given-name" maxlength="60" placeholder="Ton prénom" />
 
