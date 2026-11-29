@@ -100,7 +100,7 @@
     all = [];
     $("count-text").textContent = "Chargement…";
     function next(from) {
-      return api(TABLE + "?select=id,email,prenom,source,created_at,unsubscribed_at,consent_text&order=created_at.desc", {
+      return api(TABLE + "?select=id,email,prenom,nom,telephone,adresse,code_postal,ville,pays,objectif,source,created_at,completed_at,unsubscribed_at,consent_text&order=created_at.desc", {
         headers: { Range: from + "-" + (from + PAGE_FETCH - 1), "Range-Unit": "items" }
       }).then(function (r) {
         if (!r.ok) throw new Error("Lecture impossible (" + r.status + ")");
@@ -167,7 +167,7 @@
       if (st === "active" && s.unsubscribed_at) return false;
       if (st === "unsub" && !s.unsubscribed_at) return false;
       if (src && (s.source || "") !== src) return false;
-      if (q && (s.email + " " + (s.prenom || "")).toLowerCase().indexOf(q) === -1) return false;
+      if (q && [s.email, s.prenom, s.nom, s.telephone, s.ville, s.code_postal, s.pays, s.objectif].join(" ").toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     page = 0;
@@ -195,8 +195,11 @@
       tb.appendChild(row([
         cell(new Date(s.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })),
         c,
-        cell(s.prenom || "–", "hide-sm"),
-        cell(s.source || "–", "hide-sm"),
+        cell([s.prenom, s.nom].filter(Boolean).join(" ") || "–", "hide-sm"),
+        cell(s.telephone || "–", "hide-sm"),
+        lieuCell(s),
+        cell(s.objectif || "–", "hide-md"),
+        cell(s.source || "–", "hide-lg"),
         nodeCell(status),
         nodeCell(actions)
       ]));
@@ -235,9 +238,9 @@
   // Export CSV des lignes filtrées (compatible Excel, Brevo, MailerLite)
   $("csv-btn").addEventListener("click", function () {
     if (!filtered.length) { toast("Rien à exporter"); return; }
-    var head = ["email", "prenom", "source", "date_inscription", "statut", "consentement"];
+    var head = ["email", "prenom", "nom", "telephone", "adresse", "code_postal", "ville", "pays", "objectif", "source", "date_inscription", "statut", "consentement"];
     var lines = [head.join(",")].concat(filtered.map(function (s) {
-      return [s.email, s.prenom || "", s.source || "", s.created_at, s.unsubscribed_at ? "desinscrit" : "actif", s.consent_text || ""].map(csv).join(",");
+      return [s.email, s.prenom, s.nom, s.telephone, s.adresse, s.code_postal, s.ville, s.pays, s.objectif, s.source, s.created_at, s.unsubscribed_at ? "desinscrit" : "actif", s.consent_text].map(function (v) { return csv(v == null ? "" : v); }).join(",");
     }));
     var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");
@@ -263,6 +266,11 @@
   function fmt(n) { return n.toLocaleString("fr-FR"); }
   function row(cells) { var tr = document.createElement("tr"); cells.forEach(function (c) { tr.appendChild(c); }); return tr; }
   function cell(text, cls, span) { var td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; if (span) td.colSpan = span; return td; }
+  function lieuCell(s) {
+    var td = cell([s.code_postal, s.ville].filter(Boolean).join(" ") + (s.pays && s.pays !== "France" ? " (" + s.pays + ")" : "") || "–", "hide-sm");
+    if (s.adresse) td.title = s.adresse + ", " + [s.code_postal, s.ville, s.pays].filter(Boolean).join(" ");
+    return td;
+  }
   function nodeCell(node) { var td = document.createElement("td"); td.appendChild(node); return td; }
   function button(label, cls, fn) { var b = document.createElement("button"); b.className = "btn small " + cls; b.textContent = label; b.addEventListener("click", fn); return b; }
   var toastTimer;
