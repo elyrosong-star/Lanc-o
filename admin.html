@@ -33,12 +33,12 @@
 
     /* ---------- Tableau de bord ---------- */
     header.top { background: var(--dark); color: #fff; }
-    header.top .in { max-width: 1200px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    header.top .in { max-width: 1440px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     header.top b { display: flex; align-items: center; gap: 10px; font-size: 17px; }
     header.top b i { width: 26px; height: 26px; border-radius: 8px; background: var(--grad); }
     header.top span { color: rgba(255,255,255,.65); font-size: 13px; }
     header.top .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.25); }
-    main.dash { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+    main.dash { max-width: 1440px; margin: 0 auto; padding: 24px 20px 60px; }
     .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     .tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .tile small { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -70,6 +70,8 @@
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 99; }
     @media (max-width: 1440px) { .grid2 { grid-template-columns: 1fr; } .grid2 > .card:last-child { order: -1; } }
     @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1500px) { th.hide-lg, td.hide-lg { display: none; } }
+    @media (max-width: 1100px) { th.hide-md, td.hide-md { display: none; } }
     @media (max-width: 560px) { .toolbar input { min-width: 100%; } header.top span { display: none; } .tile strong { font-size: 26px; } th.hide-sm, td.hide-sm { display: none; } }
   </style>
 </head>
@@ -115,7 +117,7 @@
       <div class="grid2">
         <div class="card">
           <div class="toolbar">
-            <input type="search" id="q" placeholder="Rechercher un email ou un prénom…" />
+            <input type="search" id="q" placeholder="Rechercher : email, nom, téléphone, ville…" />
             <select id="f-status">
               <option value="active">Actifs</option>
               <option value="unsub">Désinscrits</option>
@@ -128,7 +130,7 @@
           </div>
           <div class="tablewrap">
             <table>
-              <thead><tr><th>Date</th><th>Email</th><th class="hide-sm">Prénom</th><th class="hide-sm">Source</th><th>Statut</th><th></th></tr></thead>
+              <thead><tr><th>Date</th><th>Email</th><th class="hide-sm">Nom</th><th class="hide-sm">Téléphone</th><th class="hide-sm">Ville</th><th class="hide-md">Objectif</th><th class="hide-lg">Source</th><th>Statut</th><th></th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
