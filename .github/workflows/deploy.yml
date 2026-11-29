@@ -1,0 +1,58 @@
+# Déploiement automatique sur Vercel à chaque push sur "main"
+# Secrets à créer dans GitHub > Settings > Secrets and variables > Actions :
+#   VERCEL_TOKEN       -> vercel.com > Account Settings > Tokens > Create
+#   VERCEL_ORG_ID      -> vercel.com > Account Settings > General > "Vercel ID" (ou Team ID)
+#   VERCEL_PROJECT_ID  -> ton projet Vercel > Settings > General > "Project ID"
+#
+# ⚠️ Utilise SOIT ce workflow, SOIT l'import Git automatique de Vercel, pas les deux
+#    (sinon chaque push déploie deux fois). Voir LISEZ-MOI dans le message.
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Vérifier que la config Supabase est remplie
+        run: |
+          if grep -q "TON-PROJET\|COLLE-ICI" js/config.js; then
+            echo "::error::Remplis js/config.js avec ton URL et ta clé anon Supabase avant de déployer."
+            exit 1
+          fi
+
+      - name: Installer Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Déploiement preview (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }}
+l
+      - name: Déploiement production (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
