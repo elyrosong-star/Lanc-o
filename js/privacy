@@ -1,0 +1,33 @@
+// Formulaire "demande RGPD" de la page confidentialité => table privacy_requests (Supabase)
+(function () {
+  "use strict";
+  var cfg = window.LEAD_CONFIG || {};
+  var form = document.getElementById("rgpd-form");
+  if (!form) return;
+  var msg = document.getElementById("rgpd-msg");
+  var btn = form.querySelector("button");
+  var label = btn.textContent;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim().toLowerCase();
+    var type = form.type.value;
+    msg.className = "rgpd-msg";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Entre l'adresse email avec laquelle tu t'es inscrit(e)."; msg.className = "rgpd-msg err"; return; }
+    if (!type) { msg.textContent = "Choisis le type de demande."; msg.className = "rgpd-msg err"; return; }
+    btn.disabled = true; btn.textContent = "Envoi…";
+    fetch((cfg.SUPABASE_URL || "").replace(/\/$/, "") + "/rest/v1/privacy_requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.SUPABASE_ANON_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify({ email: email, type: type, message: form.message.value.trim().slice(0, 1000) || null })
+    }).then(function (r) {
+      if (!r.ok) throw new Error();
+      form.reset();
+      msg.textContent = "✅ Demande bien reçue. Elle sera traitée sous 30 jours maximum.";
+      msg.className = "rgpd-msg ok";
+    }).catch(function () {
+      msg.textContent = "Oups, l'envoi a échoué. Réessaie dans un instant.";
+      msg.className = "rgpd-msg err";
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+})();
