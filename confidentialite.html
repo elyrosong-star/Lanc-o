@@ -9,52 +9,90 @@
     body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2937; line-height: 1.7; background: #fafafa; margin: 0; }
     .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
     h1 { font-size: 28px; margin-bottom: 8px; }
-    h2 { font-size: 18px; margin: 24px 0 6px; color: #6d28d9; }
+    h2 { font-size: 18px; margin: 24px 0 6px; color: #2563eb; }
     p, li { font-size: 15px; }
     ul { padding-left: 20px; }
-    a { color: #6d28d9; }
+    a { color: #2563eb; }
     .note { background: #fef3c7; padding: 12px 16px; border-radius: 10px; font-size: 14px; }
+    .lead { font-size: 17px; color: #374151; margin: 4px 0 8px; }
+    .promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 8px; }
+    .promise div { background: #fff; border: 1px solid #e3e9fb; border-radius: 14px; padding: 16px; font-size: 22px; }
+    .promise b { display: block; font-size: 15px; margin-top: 6px; }
+    .promise span { display: block; font-size: 13.5px; color: #6b7280; line-height: 1.5; }
+    .rgpd { background: #fff; border: 1px solid #e3e9fb; border-radius: 14px; padding: 20px; display: grid; gap: 6px; }
+    .rgpd label { font-size: 13px; font-weight: 600; margin-top: 6px; }
+    .rgpd input, .rgpd select, .rgpd textarea { box-sizing: border-box; width: 100%; padding: 11px 13px; border: 1.5px solid #e5e7eb; border-radius: 10px; font: inherit; font-size: 15px; background: #fff; }
+    .rgpd input:focus, .rgpd select:focus, .rgpd textarea:focus { outline: none; border-color: #2563eb; }
+    .rgpd button { margin-top: 10px; padding: 13px; border: 0; border-radius: 10px; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .rgpd button:disabled { opacity: .6; }
+    .rgpd-msg { font-size: 14px; min-height: 18px; }
+    .rgpd-msg.ok { color: #15803d; } .rgpd-msg.err { color: #b91c1c; }
+    .contact { background: #fff; border: 1px solid #e3e9fb; border-radius: 12px; padding: 14px 16px; font-weight: 600; }
+    @media (max-width: 640px) { .promise { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none;color:#111827;margin-bottom:20px"><svg style="width:30px;height:30px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-c)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg>Lancéo</a>
-    <h1>Politique de confidentialité</h1>
-    <p><em>Dernière mise à jour : <!-- ✏️ -->29 novembre 2026</em></p>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none;color:#111827;margin-bottom:20px"><svg style="width:30px;height:30px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g-logo-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g-logo-c)"/><path d="M13 33 51 15 41 50l-9-13z" fill="#fff"/><path d="M51 15 32 37l-2 11 6-7" fill="#c7d2fe"/></svg>Lancéo</a>
+    <h1>Ta vie privée est protégée</h1>
+    <p class="lead">Chez Lancéo, on collecte le strict minimum pour t'envoyer ton plan et nos conseils. Tes données ne sont jamais vendues, et tu peux tout supprimer à tout moment.</p>
+    <p><em>Dernière mise à jour : 29 novembre 2026</em></p>
 
-    <!-- ✏️ Remplace tous les [crochets] par tes vraies informations, puis supprime ce bloc jaune -->
-    <p class="note">Modèle à compléter : remplace les éléments entre [crochets]. Ce modèle couvre un usage simple (collecte d'email pour une newsletter) et ne remplace pas un conseil juridique.</p>
+    <div class="promise">
+      <div>🔒<b>Données sécurisées</b><span>Stockées chez un hébergeur reconnu, accès strictement limité.</span></div>
+      <div>🚫<b>Jamais revendues</b><span>Ni vendues, ni louées, ni partagées à des fins publicitaires.</span></div>
+      <div>👋<b>Désinscription en 1 clic</b><span>Un lien de désinscription dans chaque email.</span></div>
+    </div>
 
-    <h2>1. Qui est responsable de tes données ?</h2>
-    <p>[Ton nom], éditeur du site Lancéo, [ville, pays]. Contact : <a href="mailto:[ton-email]">[ton-email]</a>.</p>
+    <h2>1. Responsable</h2>
+    <p>Le site Lancéo est responsable des données collectées via ce formulaire. Pour exercer tes droits, utilise le formulaire en bas de cette page.</p>
 
-    <h2>2. Quelles données sont collectées ?</h2>
+    <h2>2. Quelles données ?</h2>
     <ul>
-      <li>Ton adresse email (obligatoire) et ton prénom (facultatif) ;</li>
-      <li>ton pays (obligatoire) ;</li>
-      <li>si tu choisis de les donner : ton nom, ton adresse postale et ton objectif ;</li>
+      <li>ton adresse email et ton pays (obligatoires) ;</li>
+      <li>ton prénom, et si tu choisis de les donner : ton nom, ton adresse postale et ton objectif ;</li>
       <li>la date et le texte du consentement que tu as accepté ;</li>
-      <li>la page ou la plateforme d'où tu viens (ex. TikTok, Pinterest).</li>
+      <li>la plateforme d'où tu viens (ex. TikTok, Pinterest).</li>
     </ul>
 
     <h2>3. Pourquoi ?</h2>
-    <p>Pour t'envoyer le cadeau gratuit demandé, puis des emails de conseils et de recommandations de produits, dont certains contiennent des liens affiliés (je peux toucher une commission, sans surcoût pour toi). La base légale est ton consentement (article 6.1.a du RGPD), donné en cochant la case du formulaire.</p>
+    <p>Pour t'envoyer le plan gratuit que tu as demandé, puis des emails de conseils et de recommandations de produits. Certains liens sont affiliés : Lancéo peut toucher une commission, sans aucun surcoût pour toi. Ces infos servent aussi à adapter les conseils à ta situation.</p>
+    <p>La base légale est ton consentement (article 6.1.a du RGPD), donné en cochant la case du formulaire. Ton adresse email est vérifiée automatiquement (format et existence du domaine) pour éviter les erreurs de saisie.</p>
 
-    <p>Le pays, le nom, l'adresse et l'objectif servent à personnaliser les conseils que tu reçois. Ton adresse email est vérifiée automatiquement (format et existence du domaine) pour éviter les erreurs de saisie.</p>
-
-    <h2>4. Qui y a accès ?</h2>
-    <p>Uniquement moi. Les données sont hébergées par Supabase (base de données) et le site par Vercel. [Si tu utilises un outil d'envoi d'emails, ajoute-le ici : ex. Brevo, MailerLite.] Tes données ne sont jamais vendues ni louées.</p>
+    <h2>4. Où sont-elles stockées ?</h2>
+    <p>Le site est hébergé par Vercel et les données par Supabase, des prestataires techniques qui ne les utilisent pas pour leur propre compte. Tes données peuvent aussi être transmises à un outil d'envoi d'emails, uniquement pour t'écrire.</p>
 
     <h2>5. Combien de temps ?</h2>
-    <p>Jusqu'à ta désinscription, puis elles sont supprimées. Sans aucune ouverture de mes emails pendant 3 ans, elles sont aussi supprimées.</p>
+    <p>Jusqu'à ta désinscription. Si tu n'ouvres aucun de nos emails pendant 3 ans, tes données sont supprimées automatiquement.</p>
 
     <h2>6. Tes droits</h2>
-    <p>Tu peux à tout moment accéder à tes données, les corriger, les supprimer, t'opposer à leur utilisation ou retirer ton consentement : clique sur le lien de désinscription présent dans chaque email, ou écris à <a href="mailto:[ton-email]">[ton-email]</a>. Tu peux aussi déposer une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    <p>Tu peux à tout moment consulter, corriger ou supprimer tes données, t'opposer à leur utilisation ou retirer ton consentement. Le plus simple : clique sur le lien de désinscription présent dans chaque email, ou utilise le formulaire en bas de cette page. Tu peux aussi contacter la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
 
     <h2>7. Cookies</h2>
-    <p>Ce site n'utilise pas de cookies publicitaires ni de traceurs. La page de la checklist enregistre seulement tes cases cochées dans ton navigateur (stockage local) ; rien n'est envoyé.</p>
+    <p>Aucun cookie publicitaire, aucun traceur. La page du plan enregistre seulement tes cases cochées dans ton navigateur ; rien n'est envoyé.</p>
+
+    <h2>Faire une demande</h2>
+    <p>Pour consulter, corriger ou supprimer tes données, ou te désinscrire, remplis ce formulaire. Ta demande est traitée sous 30 jours maximum. Tu peux aussi te désinscrire directement avec le lien présent dans chaque email.</p>
+    <form id="rgpd-form" class="rgpd" novalidate>
+      <label for="rgpd-email">Ton adresse email</label>
+      <input type="email" id="rgpd-email" name="email" autocomplete="email" maxlength="254" placeholder="ton@email.com" required />
+      <label for="rgpd-type">Ta demande</label>
+      <select id="rgpd-type" name="type" required>
+        <option value="">Choisis…</option>
+        <option value="acces">Recevoir une copie de mes données</option>
+        <option value="correction">Corriger mes données</option>
+        <option value="suppression">Supprimer mes données</option>
+        <option value="desinscription">Ne plus recevoir d'emails</option>
+      </select>
+      <label for="rgpd-message">Précisions (facultatif)</label>
+      <textarea id="rgpd-message" name="message" rows="3" maxlength="1000"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <p class="rgpd-msg" id="rgpd-msg" role="status" aria-live="polite"></p>
+    </form>
 
     <p style="margin-top:32px"><a href="index.html">← Retour</a></p>
   </main>
+  <script src="js/config.js"></script>
+  <script src="js/privacy.js"></script>
 </body>
 </html>
