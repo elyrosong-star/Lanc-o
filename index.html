@@ -68,6 +68,17 @@
     .safe { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
     .legal { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: center; }
     .legal a { color: var(--accent); }
+    .stepper { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+    .stepper b { width: 22px; height: 4px; border-radius: 4px; background: #e5e7eb; }
+    .stepper b.on { background: var(--grad); }
+    .row2, .row3 { display: grid; gap: 10px; }
+    .row2 { grid-template-columns: 1fr 1fr; }
+    .row3 { grid-template-columns: 1fr 1.4fr 1fr; }
+    select { width: 100%; padding: 14px 16px; font-size: 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 16px; background: #fff; color: var(--text); }
+    select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+    input[type="tel"] { width: 100%; padding: 14px 16px; font-size: 16px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 14px; background: #fff; }
+    input[type="tel"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+    @media (max-width: 480px) { .row2, .row3 { grid-template-columns: 1fr; gap: 0; } }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
     /* ---------- BANDEAU CHIFFRES ---------- */
@@ -189,8 +200,11 @@
                 <span>Checklist interactive + scripts · 0 €</span>
               </div>
             </div>
-            <h2>Où dois-je t'envoyer ton plan ?</h2>
-            <p class="hint">Tu y as accès tout de suite après l'inscription.</p>
+            <div id="step1-head">
+              <p class="stepper"><b class="on"></b><b></b> Étape 1 sur 2</p>
+              <h2>Où dois-je t'envoyer ton plan ?</h2>
+              <p class="hint">Tu y as accès tout de suite après l'inscription.</p>
+            </div>
 
             <form id="lead-form" novalidate onsubmit="if(!window.__leadReady){event.preventDefault();var m=document.getElementById('form-msg');m.style.color='#b91c1c';m.textContent=!window.LEAD_CONFIG?'Fichier js/config.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.':'Fichier js/main.js introuvable sur le site : vérifie que le dossier js est bien sur GitHub.';}">
               <label class="field" for="prenom">Prénom</label>
@@ -208,10 +222,40 @@
                 <span id="consent-text">J'accepte de recevoir le plan gratuit ainsi que des emails de conseils et de recommandations de produits (certains liens peuvent être affiliés). Désinscription possible à tout moment en 1 clic.</span>
               </label>
 
-              <button type="submit" class="btn" id="submit-btn">Je veux mon plan gratuit →</button>
+              <button type="submit" class="btn" id="submit-btn">Continuer →</button>
               <p class="msg" id="form-msg" role="status" aria-live="polite"></p>
               <div class="safe"><span>🔒 Données protégées</span><span>🚫 Zéro spam</span><span>⚡ Accès immédiat</span></div>
               <p class="legal">Ton email n'est jamais vendu. <a href="confidentialite.html">Politique de confidentialité</a></p>
+            </form>
+
+            <!-- ===== ÉTAPE 2 (facultative) : infos complémentaires ===== -->
+            <form id="lead-step2" hidden novalidate>
+              <p class="stepper"><b class="on"></b><b class="on"></b> Étape 2 sur 2 · facultatif</p>
+              <h2>C'est presque prêt 🎉</h2>
+              <p class="hint">Complète ton profil pour recevoir des conseils adaptés à ta situation. Tous les champs sont facultatifs.</p>
+              <div class="row2">
+                <div><label class="field" for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name" maxlength="80" placeholder="Ton nom" /></div>
+                <div><label class="field" for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06 12 34 56 78" /></div>
+              </div>
+              <label class="field" for="adresse">Adresse</label>
+              <input type="text" id="adresse" name="adresse" autocomplete="street-address" maxlength="200" placeholder="N° et rue" />
+              <div class="row3">
+                <div><label class="field" for="code_postal">Code postal</label><input type="text" id="code_postal" name="code_postal" autocomplete="postal-code" maxlength="12" placeholder="75001" /></div>
+                <div><label class="field" for="ville">Ville</label><input type="text" id="ville" name="ville" autocomplete="address-level2" maxlength="80" placeholder="Paris" /></div>
+                <div><label class="field" for="pays">Pays</label><input type="text" id="pays" name="pays" autocomplete="country-name" maxlength="60" value="France" /></div>
+              </div>
+              <label class="field" for="objectif">Ton objectif principal</label>
+              <!-- ✏️ Adapte les choix à ta niche -->
+              <select id="objectif" name="objectif">
+                <option value="">Choisis…</option>
+                <option>Un complément de revenu (50 à 300 €/mois)</option>
+                <option>Un vrai revenu à temps partiel</option>
+                <option>Remplacer mon salaire à terme</option>
+                <option>Juste apprendre et tester</option>
+              </select>
+              <button type="submit" class="btn" id="step2-btn">Accéder à mon plan →</button>
+              <p class="msg" id="step2-msg" role="status" aria-live="polite"></p>
+              <p class="legal"><a href="#" id="skip-step2">Passer cette étape</a> · Ces infos servent uniquement à personnaliser mes emails. Le téléphone n'est jamais utilisé pour de la prospection sans ton accord.</p>
             </form>
           </div>
         </div>
