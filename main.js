@@ -11,10 +11,15 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.remove("pre"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.05 });
+    reveals.forEach(function (el) {
+      // On ne masque que ce qui est sous l'écran (pas de clignotement)
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("pre"); io.observe(el); }
+    });
+    // Tout réapparaît pour l'impression
+    window.addEventListener("beforeprint", function () { reveals.forEach(function (el) { el.classList.remove("pre"); }); });
 
     // Bouton collant mobile : visible seulement quand le formulaire est hors écran
     var sticky = document.getElementById("sticky-cta");
@@ -24,8 +29,6 @@
         sticky.classList.toggle("show", !entries[0].isIntersecting && window.scrollY > 200);
       }).observe(formZone);
     }
-  } else {
-    reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
   // Les boutons "#inscription" placent le curseur directement dans le champ email
