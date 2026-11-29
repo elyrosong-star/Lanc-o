@@ -84,7 +84,7 @@
     .intro { color: var(--muted); font-size: 18px; max-width: 640px; margin-bottom: 44px; }
 
     .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .pain div { background: #fff; border: 1px solid #e3e9fb; border-radius: var(--radius); padding: 24px; }
+    .pain > div { background: #fff; border: 1px solid #e3e9fb; border-radius: var(--radius); padding: 24px; }
     .pain .ico { font-size: 26px; margin-bottom: 10px; }
     .pain b { display: block; margin-bottom: 6px; font-size: 17px; }
     .pain p { color: var(--muted); font-size: 15px; }
@@ -133,9 +133,11 @@
     .sticky.show { opacity: 1; pointer-events: auto; transform: none; }
 
     /* Animation d'apparition au scroll */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-    .js .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+    /* Le contenu est TOUJOURS visible par défaut. main.js masque seulement ce qui est
+       sous l'écran, puis le fait apparaître au scroll. Si le JS ne charge pas, rien n'est caché. */
+    .reveal { transition: opacity .6s ease, transform .6s ease; }
+    .reveal.pre { opacity: 0; transform: translateY(18px); }
+    @media (prefers-reduced-motion: reduce) { .reveal { transition: none; } .reveal.pre { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
@@ -153,7 +155,6 @@
     }
     @media (min-width: 721px) { .sticky { display: none; } }
   </style>
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -331,7 +332,7 @@
   <footer>
     <div class="container">
       <span>© <span id="year"></span> Lancéo<!-- ✏️ --> · Certains liens recommandés sont affiliés.</span>
-      <span><a href="confidentialite.html">Confidentialité</a></span>
+      <span><a href="confidentialite.html">Confidentialité</a> · <a href="admin.html" style="opacity:.5">Admin</a></span>
     </div>
   </footer>
 
